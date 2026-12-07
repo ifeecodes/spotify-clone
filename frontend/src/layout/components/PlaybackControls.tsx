@@ -16,6 +16,12 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+const formatTime = (seconds: number) => {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+  return `${minutes}:${remainingSeconds.toString().padEnd(2, "0")}`;
+};
+
 const PlaybackControls = () => {
   const { currentSong, isPlaying, togglePlay, playNext, playPrevious } =
     usePlayerStore();
@@ -130,7 +136,7 @@ const PlaybackControls = () => {
 
           <div className="hidden sm:flex items-center gap-2 w-full">
             <div className="text-xs text-zinc-400">
-              {formatDuration(currentTime)}
+              {formatTime(currentTime)}
             </div>
             <Slider
               value={[currentTime]}
@@ -144,6 +150,7 @@ const PlaybackControls = () => {
             </div>
           </div>
         </div>
+
         {/* volume controls */}
         <div className="hidden sm:flex items-center gap-4 min-w-45 w-[30%] justify-end">
           <Button
@@ -172,8 +179,7 @@ const PlaybackControls = () => {
             <Button
               size="icon"
               variant="ghost"
-              className="hover:text-white text-zinc-400"
-            >
+              className="hover:text-white text-zinc-400">
               <Volume1 className="h-4 w-4" />
             </Button>
 
@@ -192,6 +198,7 @@ const PlaybackControls = () => {
                 }
               }}
             />
+
           </div>
         </div>
       </div>
